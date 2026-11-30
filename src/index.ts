@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { db } from './lib/firebase';
+import { backfillSlugs } from './lib/backfillSlugs';
 
 const collectionsToSync = {
   'api::recipe.recipe': 'recipes',
@@ -349,5 +350,8 @@ export default {
     } catch (err: any) {
       console.error('[PERMISSION GUARD ERROR]', err.message);
     }
+
+    // Slugi przepisów i artykułów dla landingu: uzupełnia tylko puste (no-op po pierwszym razie).
+    await backfillSlugs(strapi);
   },
 };
