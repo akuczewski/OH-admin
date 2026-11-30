@@ -37,6 +37,17 @@
         },
         "tag": {
             "type": "string"
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title"
+        },
+        "landingVisibility": {
+            "type": "enumeration",
+            "enum": [
+                "full",
+                "paywall"
+            ]
         }
     }
 }

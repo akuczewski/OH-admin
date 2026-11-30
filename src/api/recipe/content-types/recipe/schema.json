@@ -83,6 +83,17 @@
         "preserveProportions": {
             "type": "boolean",
             "default": false
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "name"
+        },
+        "landingVisibility": {
+            "type": "enumeration",
+            "enum": [
+                "full",
+                "paywall"
+            ]
         }
     }
 }

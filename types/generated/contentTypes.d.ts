@@ -446,6 +446,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    landingVisibility: Schema.Attribute.Enumeration<['full', 'paywall']>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -455,6 +456,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     profiles: Schema.Attribute.Relation<'manyToMany', 'api::profile.profile'>;
     publishedAt: Schema.Attribute.DateTime;
     readTime: Schema.Attribute.Integer;
+    slug: Schema.Attribute.UID<'title'>;
     tag: Schema.Attribute.String;
     thumbnail: Schema.Attribute.Media<'images'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -1136,6 +1138,7 @@ export interface ApiRecipeRecipe extends Struct.CollectionTypeSchema {
     image: Schema.Attribute.Media<'images'>;
     ingredients: Schema.Attribute.Component<'shared.ingredient', true>;
     kcal: Schema.Attribute.Integer;
+    landingVisibility: Schema.Attribute.Enumeration<['full', 'paywall']>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1162,6 +1165,7 @@ export interface ApiRecipeRecipe extends Struct.CollectionTypeSchema {
         number
       > &
       Schema.Attribute.DefaultTo<1>;
+    slug: Schema.Attribute.UID<'name'>;
     sourceUrl: Schema.Attribute.String;
     tags: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
